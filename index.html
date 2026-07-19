@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบเช็คอินหัวหน้า</title>
+    <title>ระบบเช็คอินหัวหน้า - Attendance System</title>
     <style>
         * {
             margin: 0;
@@ -15,156 +15,299 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 20px;
         }
 
-        .container {
+        .wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card {
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
-            width: 100%;
-            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin-bottom: 20px;
         }
 
-        h1 {
+        .time-section {
             text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 28px;
+            padding: 20px 0;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 20px;
         }
 
-        .time-display {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .time {
-            font-size: 48px;
+        .current-time {
+            font-size: 56px;
             font-weight: bold;
             color: #667eea;
-            margin-bottom: 10px;
             font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
         }
 
-        .date {
+        .current-date {
             font-size: 16px;
             color: #666;
         }
 
-        .button-group {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
+        .input-section {
+            margin-bottom: 20px;
         }
 
-        button {
-            flex: 1;
-            padding: 15px;
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
             font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px;
+            font-size: 14px;
             font-weight: bold;
             border: none;
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.3s ease;
             color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .check-in {
-            background: #4CAF50;
-        }
-
-        .check-in:hover {
-            background: #45a049;
+        .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
-        .check-out {
-            background: #f44336;
+        .btn:active {
+            transform: translateY(0);
         }
 
-        .check-out:hover {
-            background: #da190b;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        .btn-checkin {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
         }
 
-        .status-box {
-            background: #f5f5f5;
-            padding: 20px;
+        .btn-checkout {
+            background: linear-gradient(135deg, #f44336 0%, #da190b 100%);
+        }
+
+        .btn-half {
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+        }
+
+        .btn-absent {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .status-card {
+            background: #f9f9f9;
+            padding: 15px;
             border-radius: 10px;
-            margin-bottom: 20px;
             text-align: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .status-card.checkin {
+            border-left-color: #4CAF50;
+        }
+
+        .status-card.checkout {
+            border-left-color: #f44336;
         }
 
         .status-label {
-            font-size: 14px;
-            color: #666;
+            font-size: 12px;
+            color: #999;
             margin-bottom: 8px;
         }
 
-        .status-time {
-            font-size: 24px;
+        .status-value {
+            font-size: 20px;
             font-weight: bold;
             color: #333;
             font-family: 'Courier New', monospace;
         }
 
-        .history {
-            background: #f9f9f9;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 20px;
+        .stats-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
         }
 
-        .history h3 {
+        .stats-title {
+            font-size: 18px;
+            font-weight: bold;
             color: #333;
             margin-bottom: 15px;
-            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-count {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .history-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .history-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
         }
 
         .history-item {
             display: flex;
             justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-            font-size: 14px;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
         }
 
-        .history-item:last-child {
-            border-bottom: none;
+        .history-item.checkin {
+            border-left-color: #4CAF50;
         }
 
-        .time-label {
-            color: #666;
+        .history-item.checkout {
+            border-left-color: #f44336;
         }
 
-        .time-value {
+        .history-item.half {
+            border-left-color: #9C27B0;
+        }
+
+        .history-item.absent {
+            border-left-color: #FF9800;
+        }
+
+        .history-time {
             font-weight: bold;
             color: #333;
             font-family: 'Courier New', monospace;
         }
 
-        .success-message {
-            display: none;
-            background: #4CAF50;
-            color: white;
+        .history-type {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .alert {
             padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            animation: slideDown 0.3s ease;
         }
 
-        .success-message.show {
+        .alert.show {
             display: block;
-            animation: slideIn 0.3s ease;
         }
 
-        @keyframes slideIn {
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        @keyframes slideDown {
             from {
                 opacity: 0;
                 transform: translateY(-10px);
@@ -175,46 +318,102 @@
             }
         }
 
-        .no-history {
+        .no-data {
             text-align: center;
             color: #999;
+            padding: 20px;
             font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+
+            .current-time {
+                font-size: 40px;
+            }
+
+            .button-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🔔 ระบบเช็คอินหัวหน้า</h1>
-
-        <div class="time-display">
-            <div class="time" id="currentTime">--:--:--</div>
-            <div class="date" id="currentDate">---</div>
+    <div class="wrapper">
+        <div class="header">
+            <h1>📱 ระบบเช็คอินหัวหน้า</h1>
+            <p>Attendance Check-in System</p>
         </div>
 
-        <div class="success-message" id="successMessage"></div>
+        <div class="card">
+            <div id="alert" class="alert"></div>
 
-        <div class="status-box">
-            <div class="status-label">สถานะปัจจุบัน</div>
-            <div class="status-time" id="currentStatus">ยังไม่เช็คอิน</div>
-        </div>
+            <div class="time-section">
+                <div class="current-time" id="currentTime">--:--:--</div>
+                <div class="current-date" id="currentDate">---</div>
+            </div>
 
-        <div class="button-group">
-            <button class="check-in" onclick="checkIn()">✓ เช็คเข้า</button>
-            <button class="check-out" onclick="checkOut()">✗ เช็คออก</button>
-        </div>
+            <div class="input-section">
+                <label for="leaderName">ชื่อหัวหน้า / Leader Name</label>
+                <input type="text" id="leaderName" placeholder="กรอกชื่อหัวหน้า" maxlength="50">
+            </div>
 
-        <div class="history">
-            <h3>📋 ประวัติวันนี้</h3>
-            <div id="historyList" class="no-history">ยังไม่มีการเช็ค</div>
+            <div class="button-grid">
+                <button class="btn btn-checkin" onclick="recordAttendance('checkin')">✓ เช็คเข้า</button>
+                <button class="btn btn-checkout" onclick="recordAttendance('checkout')">✗ เช็คออก</button>
+                <button class="btn btn-half" onclick="recordAttendance('half')">⊕ ครึ่งวัน</button>
+                <button class="btn btn-absent" onclick="recordAttendance('absent')">✘ ขาดงาน</button>
+            </div>
+
+            <div class="status-grid" id="statusGrid" style="display: none;">
+                <div class="status-card checkin">
+                    <div class="status-label">เช็คเข้า</div>
+                    <div class="status-value" id="checkInTime">--:--</div>
+                </div>
+                <div class="status-card checkout">
+                    <div class="status-label">เช็คออก</div>
+                    <div class="status-value" id="checkOutTime">--:--</div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-title">📊 สถิติประจำวัน</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-count" id="totalCheckin">0</div>
+                        <div class="stat-label">เช็คเข้า</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-count" id="totalCheckout">0</div>
+                        <div class="stat-label">เช็คออก</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-count" id="totalHalf">0</div>
+                        <div class="stat-label">ครึ่งวัน</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-count" id="totalAbsent">0</div>
+                        <div class="stat-label">ขาดงาน</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <div class="history-title">📋 ประวัติการเช็ค</div>
+                <div class="history-list" id="historyList">
+                    <div class="no-data">ยังไม่มีประวัติการเช็ค</div>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        // ตัวแปรเก็บข้อมูล
-        let attendanceData = JSON.parse(localStorage.getItem('attendance')) || [];
-        let isCheckedIn = false;
+        // ข้อมูลเก็บในระบบ
+        let attendanceRecords = JSON.parse(localStorage.getItem('attendanceRecords')) || [];
 
-        // อัปเดตเวลาจริงเวลา
+        // อัปเดตเวลา
         function updateTime() {
             const now = new Date();
             
@@ -229,117 +428,117 @@
             document.getElementById('currentDate').textContent = dateStr;
         }
 
-        // เช็คเข้า
-        function checkIn() {
+        // บันทึกการเช็ค
+        function recordAttendance(type) {
+            const leaderName = document.getElementById('leaderName').value.trim();
+            
+            if (!leaderName) {
+                showAlert('โปรดกรอกชื่อหัวหน้า', 'error');
+                return;
+            }
+
             const now = new Date();
             const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
             const date = now.toLocaleDateString('th-TH');
 
             const record = {
+                id: Date.now(),
+                leaderName: leaderName,
+                type: type,
+                time: time,
                 date: date,
-                checkIn: time,
-                checkOut: null
+                fullDateTime: now.toISOString()
             };
 
-            // ตรวจสอบว่าวันนี้มีการเช็คแล้วหรือไม่
-            const todayRecord = attendanceData.find(item => item.date === date);
-            
-            if (todayRecord && todayRecord.checkIn) {
-                showMessage('⚠️ คุณเช็คเข้าแล้ววันนี้!', 'warning');
-                return;
-            }
-
-            if (todayRecord) {
-                todayRecord.checkIn = time;
-            } else {
-                attendanceData.push(record);
-            }
-
+            attendanceRecords.push(record);
             saveData();
-            updateStatus('เช็คเข้าแล้ว ✓');
-            showMessage('✓ เช็คเข้าสำเร็จ!', 'success');
+
+            const messages = {
+                checkin: '✓ เช็คเข้าสำเร็จ!',
+                checkout: '✓ เช็คออกสำเร็จ!',
+                half: '✓ บันทึกครึ่งวันสำเร็จ!',
+                absent: '✓ บันทึกขาดงานสำเร็จ!'
+            };
+
+            showAlert(messages[type], 'success');
+            updateStats();
             updateHistory();
-            isCheckedIn = true;
         }
 
-        // เช็คออก
-        function checkOut() {
-            const now = new Date();
-            const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-            const date = now.toLocaleDateString('th-TH');
+        // แสดงการแจ้งเตือน
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert show alert-${type}`;
 
-            const todayRecord = attendanceData.find(item => item.date === date);
-
-            if (!todayRecord || !todayRecord.checkIn) {
-                showMessage('⚠️ กรุณาเช็คเข้าก่���น!', 'warning');
-                return;
-            }
-
-            if (todayRecord.checkOut) {
-                showMessage('⚠️ คุณเช็คออกแล้ววันนี้!', 'warning');
-                return;
-            }
-
-            todayRecord.checkOut = time;
-            saveData();
-            updateStatus('เช็คออกแล้ว ✓');
-            showMessage('✓ เช็คออกสำเร็จ!', 'success');
-            updateHistory();
-            isCheckedIn = false;
-        }
-
-        // แสดงข้อความแจ้งเตือน
-        function showMessage(message, type) {
-            const msgBox = document.getElementById('successMessage');
-            msgBox.textContent = message;
-            msgBox.className = `success-message show`;
-            
             setTimeout(() => {
-                msgBox.classList.remove('show');
+                alert.classList.remove('show');
             }, 3000);
-        }
-
-        // อัปเดตสถานะ
-        function updateStatus(status) {
-            document.getElementById('currentStatus').textContent = status;
         }
 
         // บันทึกข้อมูล
         function saveData() {
-            localStorage.setItem('attendance', JSON.stringify(attendanceData));
+            localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
+        }
+
+        // อัปเดตสถิติ
+        function updateStats() {
+            const today = new Date().toLocaleDateString('th-TH');
+            const todayRecords = attendanceRecords.filter(r => r.date === today);
+
+            const stats = {
+                checkin: todayRecords.filter(r => r.type === 'checkin').length,
+                checkout: todayRecords.filter(r => r.type === 'checkout').length,
+                half: todayRecords.filter(r => r.type === 'half').length,
+                absent: todayRecords.filter(r => r.type === 'absent').length
+            };
+
+            document.getElementById('totalCheckin').textContent = stats.checkin;
+            document.getElementById('totalCheckout').textContent = stats.checkout;
+            document.getElementById('totalHalf').textContent = stats.half;
+            document.getElementById('totalAbsent').textContent = stats.absent;
         }
 
         // อัปเดตประวัติ
         function updateHistory() {
             const today = new Date().toLocaleDateString('th-TH');
-            const todayRecord = attendanceData.find(item => item.date === today);
+            const todayRecords = attendanceRecords.filter(r => r.date === today).reverse();
 
             const historyList = document.getElementById('historyList');
 
-            if (!todayRecord) {
-                historyList.innerHTML = '<div class="no-history">ยังไม่มีการเช็ค</div>';
+            if (todayRecords.length === 0) {
+                historyList.innerHTML = '<div class="no-data">ยังไม่มีประวัติการเช็ค</div>';
                 return;
             }
 
             let html = '';
+            const icons = {
+                checkin: '🔓',
+                checkout: '🔒',
+                half: '⊕',
+                absent: '✘'
+            };
 
-            if (todayRecord.checkIn) {
+            const labels = {
+                checkin: 'เช็คเข้า',
+                checkout: 'เช็คออก',
+                half: 'ครึ่งวัน',
+                absent: 'ขาดงาน'
+            };
+
+            todayRecords.forEach(record => {
                 html += `
-                    <div class="history-item">
-                        <span class="time-label">🔓 เช็คเข้า</span>
-                        <span class="time-value">${todayRecord.checkIn}</span>
+                    <div class="history-item ${record.type}">
+                        <div>
+                            <div style="font-size: 14px; margin-bottom: 4px;">
+                                ${icons[record.type]} ${record.leaderName}
+                            </div>
+                            <div class="history-type">${labels[record.type]}</div>
+                        </div>
+                        <div class="history-time">${record.time}</div>
                     </div>
                 `;
-            }
-
-            if (todayRecord.checkOut) {
-                html += `
-                    <div class="history-item">
-                        <span class="time-label">🔒 เช็คออก</span>
-                        <span class="time-value">${todayRecord.checkOut}</span>
-                    </div>
-                `;
-            }
+            });
 
             historyList.innerHTML = html;
         }
@@ -347,16 +546,9 @@
         // เริ่มต้น
         function init() {
             updateTime();
+            updateStats();
             updateHistory();
             setInterval(updateTime, 1000);
-
-            const today = new Date().toLocaleDateString('th-TH');
-            const todayRecord = attendanceData.find(item => item.date === today);
-
-            if (todayRecord && todayRecord.checkIn && !todayRecord.checkOut) {
-                updateStatus('เช็คเข้าแล้ว ✓');
-                isCheckedIn = true;
-            }
         }
 
         // รัน
